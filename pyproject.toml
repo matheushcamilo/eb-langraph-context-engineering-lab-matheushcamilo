@@ -1,0 +1,53 @@
+[project]
+name = "eb-langraph-context-engineering-lab"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.1.0",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.1.0",
+    "python-dotenv>=1.0.0",
+    "pytest>=7.0.0",
+    "chromadb>=1.5.2",
+    "langchain-chroma>=1.1.0",
+]
+
+[dependency-groups]
+grading = [
+    "pytest-vocareum-plugin",
+]
+lint = [
+    "ruff",
+    "mypy",
+]
+
+[tool.uv.sources]
+pytest-vocareum-plugin = { path = ".vocareum/pytestplugin", editable = true }
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = []
+fixable = ["ALL"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+python_files = "test_*.py"
+markers = [
+    "vocareum_test_name: Human-readable test name shown in the Vocareum grading report",
+    "vocareum_weight: Point value of the test in Vocareum grading (default: 10)",
+    "vocareum_success_msg: Feedback message shown to the student when the test passes",
+    "vocareum_failure_msg: Feedback message shown to the student when the test fails",
+]
